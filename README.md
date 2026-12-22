@@ -84,10 +84,26 @@ Los poemas con fecha futura **no se muestran** hasta que llega su día. Para que
 
 ## Personalización
 
-- **Colores**: variables CSS al inicio de `src/styles/global.css` (`--accent`, `--coral`, `--amber`, `--teal`, `--bg`…).
-- **Tipografías**: Fraunces (títulos) e Inter (interfaz), instaladas vía Fontsource.
-- **Textos**: portada en `src/pages/index.astro`, página Acerca en `src/pages/acerca.astro`.
-- **Nombre del sitio**: `Header.astro`, `Footer.astro` y `<title>` en cada página.
+Todo lo editable vive en `src/data/settings.json` (también accesible desde el panel: **Personalización → Ajustes del sitio**):
+
+| Ajuste | Efecto |
+| --- | --- |
+| `site_name`, `author` | Nombre del sitio y autoría (cabecera, pie, títulos, RSS) |
+| `tagline`, `tagline_accent`, `intro` | Textos de la portada |
+| `description`, `email` | SEO/redes y contacto |
+| `colors` | Acento, coral, ámbar y verde azulado (cualquier color hex) |
+| `reading` | Tipografía, tamaño y altura de línea de los poemas |
+| `archive_view` | Vista por defecto del archivo (cuadrícula o lista) |
+
+Además, los lectores pueden ajustar el tamaño de letra y la tipografía en cada poema (A− / A+ / Serif / Sans) y cambiar la vista del archivo; sus preferencias se recuerdan en el navegador.
+
+## Administración
+
+- Panel de poemas: https://versodia.netlify.app/admin/
+- Cuenta (cambiar contraseña / cerrar sesión): https://versodia.netlify.app/cuenta/
+- Usuarios e invitaciones: https://app.netlify.com/projects/versodia/identity
+- Sitio en Netlify: https://app.netlify.com/projects/versodia
+- Repositorio: https://github.com/ovando130814-beep/versodia
 
 ## Estructura
 
@@ -100,6 +116,7 @@ verso-diario/
 ├─ src/
 │  ├─ components/       # Header, Footer, PoemCard, ThemeToggle
 │  ├─ content/poems/    # Los poemas en Markdown
+│  ├─ data/settings.json # Personalización (colores, autor, textos, lectura)
 │  ├─ layouts/          # BaseLayout
 │  ├─ lib/poems.ts      # Consultas y utilidades
 │  ├─ pages/            # Portada, archivo, detalle, etiquetas, RSS, 404

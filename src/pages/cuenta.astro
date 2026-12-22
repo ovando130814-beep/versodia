@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import settings from '../data/settings.json';
+---
+
+<BaseLayout title={`Cuenta · ${settings.site_name}`} description="Administra tu acceso al panel de poemas.">
+  <section class="section container">
+    <div class="account">
+      <p class="kicker">Cuenta</p>
+      <h1 class="page-title">Tu acceso</h1>
+      <p class="lead-muted">Administra tu sesión del panel de poemas.</p>
+
+      <div class="account-card">
+        <form id="login-form" class="form" hidden>
+          <label class="field">
+            <span>Email</span>
+            <input class="input" type="email" name="email" required autocomplete="username" />
+          </label>
+          <label class="field">
+            <span>Contraseña</span>
+            <input class="input" type="password" name="password" required autocomplete="current-password" />
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-gradient" type="submit">Entrar</button>
+            <button class="btn btn-ghost" type="button" id="forgot">Olvidé mi contraseña</button>
+          </div>
+        </form>
+
+        <div id="account-panel" hidden>
+          <p>Sesión iniciada como <strong class="account-email" id="account-email"></strong></p>
+          <form id="password-form" class="form">
+            <label class="field">
+              <span>Nueva contraseña</span>
+              <input class="input" id="new-password" type="password" minlength="6" required autocomplete="new-password" />
+            </label>
+            <label class="field">
+              <span>Repite la contraseña</span>
+              <input class="input" id="confirm-password" type="password" minlength="6" required autocomplete="new-password" />
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-gradient" type="submit">Cambiar contraseña</button>
+              <button class="btn btn-ghost" type="button" id="logout">Cerrar sesión</button>
+              <a class="btn btn-ghost" href="/admin/">Ir al panel</a>
+            </div>
+          </form>
+        </div>
+
+        <p id="account-message" class="form-message" hidden></p>
+      </div>
+
+      <p class="account-note">
+        ¿Quieres dar acceso a otra persona? Invítala desde
+        <a href="https://app.netlify.com/projects/versodia/identity" target="_blank" rel="noopener">Netlify → Identity → Invite users</a>
+        (requiere iniciar sesión en Netlify).
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const API = '/.netlify/identity';
+    const KEY = 'verso-session';
+
+    const loginForm = document.getElementById('login-form');
+    const accountPanel = document.getElementById('account-panel');
+    const accountEmail = document.getElementById('account-email');
+    const passwordForm = document.getElementById('password-form');
+    const message = document.getElementById('account-message');
+
+    const getSession = () => {
+      try {
+        return JSON.parse(localStorage.getItem(KEY));
+      } catch {
+        return null;
+      }
+    };
+    const setSession = (session) => localStorage.setItem(KEY, JSON.stringify(session));
+    const clearSession = () => localStorage.removeItem(KEY);
+
+    const showMessage = (text, type = 'info') => {
+      message.textContent = text;
+      message.className = `form-message ${type}`;
+      message.hidden = false;
+    };
+    const hideMessage = () => {
+      message.hidden = true;
+    };
+
+    const refresh = () => {
+      const session = getSession();
+      loginForm.hidden = Boolean(session);
+      accountPanel.hidden = !session;
+      if (session) accountEmail.textContent = session.email;
+    };
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      hideMessage();
+      const data = new FormData(loginForm);
+      const email = String(data.get('email')).trim();
+      const password = String(data.get('password'));
+
+      const res = await fetch(`${API}/token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ grant_type: 'password', username: email, password }),
+      });
+      const body = await res.json().catch(() => ({}));
+
+      if (!res.ok || !body.access_token) {
+        showMessage('No pudimos iniciar sesión. Revisa tu email y contraseña.', 'error');
+        return;
+      }
+
+      setSession({ email, access_token: body.access_token });
+      loginForm.reset();
+      refresh();
+      showMessage('Sesión iniciada. Ya puedes cambiar tu contraseña.', 'success');
+    });
+
+    document.getElementById('forgot').addEventListener('click', async () => {
+      const email = loginForm.querySelector('input[name="email"]').value.trim();
+      if (!email) {
+        showMessage('Escribe tu email arriba y vuelve a pulsar "Olvidé mi contraseña".', 'error');
+        return;
+      }
+      const res = await fetch(`${API}/recover`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      showMessage(
+        res.ok
+          ? `Te enviamos un correo a ${email} con un enlace para restablecer tu contraseña.`
+          : 'No pudimos enviar el correo. Inténtalo de nuevo en un momento.',
+        res.ok ? 'success' : 'error'
+      );
+    });
+
+    passwordForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      hideMessage();
+      const session = getSession();
+      if (!session) return;
+
+      const next = document.getElementById('new-password').value;
+      const confirm = document.getElementById('confirm-password').value;
+
+      if (next !== confirm) {
+        showMessage('Las contraseñas no coinciden.', 'error');
+        return;
+      }
+
+      const res = await fetch(`${API}/user`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ password: next }),
+      });
+
+      if (res.status === 401) {
+        clearSession();
+        refresh();
+        showMessage('Tu sesión expiró. Vuelve a entrar.', 'error');
+        return;
+      }
+      if (!res.ok) {
+        showMessage('No pudimos cambiar la contraseña. Inténtalo de nuevo.', 'error');
+        return;
+      }
+
+      passwordForm.reset();
+      showMessage('¡Contraseña actualizada! Úsala la próxima vez que entres.', 'success');
+    });
+
+    document.getElementById('logout').addEventListener('click', () => {
+      clearSession();
+      refresh();
+      hideMessage();
+      showMessage('Sesión cerrada. Puedes entrar con otro usuario.', 'info');
+    });
+
+    refresh();
+  })();
+</script>

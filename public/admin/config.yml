@@ -49,3 +49,76 @@ collections:
         name: body
         widget: markdown
         hint: Separa las estrofas con una línea en blanco.
+
+  - name: ajustes
+    label: Personalización
+    files:
+      - name: sitio
+        label: Ajustes del sitio
+        file: src/data/settings.json
+        fields:
+          - label: Nombre del sitio
+            name: site_name
+            widget: string
+          - label: Autor
+            name: author
+            widget: string
+          - label: Frase de portada (primera línea)
+            name: tagline
+            widget: string
+          - label: Frase de portada (segunda línea, con color)
+            name: tagline_accent
+            widget: string
+          - label: Texto de bienvenida
+            name: intro
+            widget: text
+          - label: Descripción (SEO y redes)
+            name: description
+            widget: text
+          - label: Email de contacto
+            name: email
+            widget: string
+          - label: Colores
+            name: colors
+            widget: object
+            fields:
+              - label: Acento principal
+                name: accent
+                widget: string
+                hint: 'Código hex, por ejemplo #7c5cff'
+              - label: Coral
+                name: coral
+                widget: string
+                hint: 'Código hex, por ejemplo #ff6b6b'
+              - label: Ámbar
+                name: amber
+                widget: string
+                hint: 'Código hex, por ejemplo #ffb84d'
+              - label: Verde azulado
+                name: teal
+                widget: string
+                hint: 'Código hex, por ejemplo #2ec4b6'
+          - label: Lectura
+            name: reading
+            widget: object
+            fields:
+              - label: Tipografía del poema
+                name: poem_font
+                widget: select
+                options: [serif, sans]
+              - label: Tamaño de letra (rem)
+                name: poem_size
+                widget: number
+                min: 1
+                max: 2
+                step: 0.05
+              - label: Altura de línea
+                name: line_height
+                widget: number
+                min: 1.4
+                max: 3
+                step: 0.05
+          - label: Vista por defecto del archivo
+            name: archive_view
+            widget: select
+            options: [grid, list]

@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import settings from '../../data/settings.json';
 import { formatDate, getPublishedPoems, slugifyTag } from '../../lib/poems';
 
 export async function getStaticPaths() {
@@ -19,7 +20,7 @@ const previous = chronological[index - 1];
 const next = chronological[index + 1];
 ---
 
-<BaseLayout title={`${title} · Verso Diario`} description={poem.data.excerpt}>
+<BaseLayout title={`${title} · ${settings.site_name}`} description={poem.data.excerpt}>
   <div class="container poem-page">
     <article class="poem">
       <header class="poem-header">
@@ -37,6 +38,19 @@ const next = chronological[index + 1];
         </div>
       </header>
 
+      <div
+        class="reader-controls"
+        role="group"
+        aria-label="Opciones de lectura"
+        data-base-size={settings.reading.poem_size}
+        data-base-font={settings.reading.poem_font}
+      >
+        <button type="button" data-reader="minus" aria-label="Reducir tamaño de letra">A−</button>
+        <button type="button" data-reader="plus" aria-label="Aumentar tamaño de letra">A+</button>
+        <button type="button" data-reader="serif" aria-pressed="false">Serif</button>
+        <button type="button" data-reader="sans" aria-pressed="false">Sans</button>
+      </div>
+
       {
         cover && (
           <figure class="poem-cover">
@@ -45,7 +59,7 @@ const next = chronological[index + 1];
         )
       }
 
-      <div class="poem-body">
+      <div class="poem-body" id="poem-body">
         <Content />
       </div>
     </article>
@@ -74,3 +88,47 @@ const next = chronological[index + 1];
     </nav>
   </div>
 </BaseLayout>
+
+<script is:inline>
+  (() => {
+    const controls = document.querySelector('.reader-controls');
+    const body = document.getElementById('poem-body');
+    if (!controls || !body) return;
+
+    const baseSize = parseFloat(controls.dataset.baseSize) || 1.3;
+    const baseFont = controls.dataset.baseFont || 'serif';
+    let scale = 1;
+    let font = baseFont;
+
+    try {
+      scale = parseFloat(localStorage.getItem('reader-scale')) || 1;
+      font = localStorage.getItem('reader-font') || baseFont;
+    } catch {}
+
+    const apply = () => {
+      body.style.fontSize = `${(baseSize * scale).toFixed(2)}rem`;
+      body.dataset.font = font;
+      const serifBtn = controls.querySelector('[data-reader="serif"]');
+      const sansBtn = controls.querySelector('[data-reader="sans"]');
+      serifBtn?.setAttribute('aria-pressed', String(font === 'serif'));
+      sansBtn?.setAttribute('aria-pressed', String(font === 'sans'));
+    };
+
+    controls.querySelectorAll('button[data-reader]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const action = button.dataset.reader;
+        if (action === 'plus') scale = Math.min(2, Math.round((scale + 0.1) * 10) / 10);
+        else if (action === 'minus') scale = Math.max(0.7, Math.round((scale - 0.1) * 10) / 10);
+        else font = action;
+
+        try {
+          localStorage.setItem('reader-scale', String(scale));
+          localStorage.setItem('reader-font', font);
+        } catch {}
+        apply();
+      });
+    });
+
+    apply();
+  })();
+</script>

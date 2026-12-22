@@ -623,9 +623,13 @@ h3 {
 }
 
 .poem-body {
-  font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 2.4vw, 1.3rem);
-  line-height: 2.05;
+  font-family: var(--poem-font, var(--font-serif));
+  font-size: var(--poem-size, 1.3rem);
+  line-height: var(--poem-line-height, 2.05);
+}
+
+.poem-body[data-font='sans'] {
+  font-family: var(--font-sans);
 }
 
 .poem-body p {
@@ -859,4 +863,202 @@ h3 {
   .nav a[data-hide-sm='true'] {
     display: none;
   }
+}
+
+/* ---------- Controles de lectura ---------- */
+
+.reader-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0 0 1.8rem;
+  flex-wrap: wrap;
+}
+
+.reader-controls button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 99px;
+  min-width: 40px;
+  height: 32px;
+  padding: 0 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.reader-controls button:hover {
+  border-color: var(--accent);
+}
+
+.reader-controls button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Vistas del archivo ---------- */
+
+.archive-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.archive-toolbar .lead-muted {
+  margin: 0;
+}
+
+.view-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+}
+
+.view-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 99px;
+  width: 34px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.view-toggle button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.grid.is-list {
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.grid.is-list .poem-card {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+}
+
+.grid.is-list .poem-card .card-excerpt,
+.grid.is-list .poem-card .tags {
+  display: none;
+}
+
+.grid.is-list .poem-card h3 {
+  font-size: 1.05rem;
+}
+
+.grid.is-list .poem-card .card-date {
+  order: 2;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* ---------- Cuenta ---------- */
+
+.account {
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.account-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.4rem, 4vw, 2rem);
+  box-shadow: var(--shadow);
+  margin-top: 1.5rem;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field span {
+  color: var(--muted);
+}
+
+.input {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.input:focus {
+  outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.form-actions .btn {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.form-message {
+  margin: 1rem 0 0;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.form-message.error {
+  background: color-mix(in srgb, var(--coral) 14%, transparent);
+}
+
+.form-message.success {
+  background: color-mix(in srgb, var(--teal) 16%, transparent);
+}
+
+.account-note {
+  margin-top: 1.2rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.account-note a {
+  color: var(--accent);
+}
+
+.account-email {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
 }

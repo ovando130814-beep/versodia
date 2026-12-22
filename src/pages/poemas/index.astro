@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, getPublishedPoems } from '../../lib/poems';
+import PoemCard from '../../components/PoemCard.astro';
+import settings from '../../data/settings.json';
+import { getPublishedPoems } from '../../lib/poems';
 
 const poems = await getPublishedPoems();
 const byYear = new Map<number, typeof poems>();
@@ -15,15 +17,33 @@ const years = [...byYear.entries()];
 ---
 
 <BaseLayout
-  title="Archivo · Verso Diario"
-  description="Todos los poemas publicados en Verso Diario, ordenados por año."
+  title={`Archivo · ${settings.site_name}`}
+  description="Todos los poemas publicados, ordenados por año."
 >
   <section class="section container">
     <p class="kicker">Archivo</p>
     <h1 class="page-title">Todos los poemas</h1>
-    <p class="lead-muted">
-      {poems.length} poema{poems.length === 1 ? '' : 's'} publicado{poems.length === 1 ? '' : 's'}, uno por día.
-    </p>
+
+    <div class="archive-toolbar">
+      <p class="lead-muted">
+        {poems.length} poema{poems.length === 1 ? '' : 's'} publicado{poems.length === 1 ? '' : 's'}, uno por día.
+      </p>
+      <div class="view-toggle" role="group" aria-label="Cambiar vista de poemas" data-default-view={settings.archive_view}>
+        <button type="button" data-view="grid" aria-pressed="true" title="Vista de cuadrícula" aria-label="Vista de cuadrícula">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="8" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+            <rect x="13" y="13" width="8" height="8" rx="2" />
+          </svg>
+        </button>
+        <button type="button" data-view="list" aria-pressed="false" title="Vista de lista" aria-label="Vista de lista">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
 
     {
       years.length === 0 && (
@@ -35,18 +55,44 @@ const years = [...byYear.entries()];
       years.map(([year, items]) => (
         <section class="archive-year">
           <h2>{year}</h2>
-          <ul class="archive-list">
+          <div class="grid poem-grid">
             {items.map((poem) => (
-              <li class="archive-item">
-                <a href={`/poemas/${poem.id}/`}>
-                  <span class="title">{poem.data.title}</span>
-                  <time datetime={poem.data.date.toISOString()}>{formatDate(poem.data.date)}</time>
-                </a>
-              </li>
+              <PoemCard poem={poem} />
             ))}
-          </ul>
+          </div>
         </section>
       ))
     }
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (() => {
+    const toolbar = document.querySelector('.view-toggle');
+    if (!toolbar) return;
+    const grids = document.querySelectorAll('.poem-grid');
+    const buttons = toolbar.querySelectorAll('button[data-view]');
+    const defaultView = toolbar.dataset.defaultView || 'grid';
+
+    const apply = (view) => {
+      grids.forEach((grid) => grid.classList.toggle('is-list', view === 'list'));
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+    };
+
+    let saved = defaultView;
+    try {
+      saved = localStorage.getItem('poem-view') || defaultView;
+    } catch {}
+
+    apply(saved);
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        apply(button.dataset.view);
+        try {
+          localStorage.setItem('poem-view', button.dataset.view);
+        } catch {}
+      });
+    });
+  })();
+</script>

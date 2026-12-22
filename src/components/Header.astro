@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import settings from '../data/settings.json';
 
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -9,7 +10,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <div class="container">
     <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">✦</span>
-      Verso Diario
+      {settings.site_name}
     </a>
 
     <nav class="nav" aria-label="Principal">

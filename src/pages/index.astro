@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PoemCard from '../components/PoemCard.astro';
+import settings from '../data/settings.json';
 import { formatDate, getPublishedPoems } from '../lib/poems';
 
 const poems = await getPublishedPoems();
@@ -8,18 +9,15 @@ const [today, ...rest] = poems;
 const latest = rest.slice(0, 6);
 ---
 
-<BaseLayout title="Verso Diario · Un poema cada día">
+<BaseLayout title={`${settings.site_name} · Un poema cada día`}>
   <section class="hero container">
     <span class="blob blob-1" aria-hidden="true"></span>
     <span class="blob blob-2" aria-hidden="true"></span>
     <span class="blob blob-3" aria-hidden="true"></span>
 
     <p class="kicker kicker-center">Poesía fresca, todos los días</p>
-    <h1>Un poema al día,<br /><span class="gradient-text">hecho para ti.</span></h1>
-    <p class="lead">
-      Verso Diario es un pequeño refugio de poesía en español: un poema nuevo cada mañana,
-      sin ruido y sin prisa.
-    </p>
+    <h1>{settings.tagline}<br /><span class="gradient-text">{settings.tagline_accent}</span></h1>
+    <p class="lead">{settings.intro}</p>
     <div class="hero-actions">
       <a class="btn btn-gradient" href="#poema-del-dia">Leer el poema de hoy</a>
       <a class="btn btn-ghost" href="/poemas/">Explorar el archivo</a>

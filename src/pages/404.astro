@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import settings from '../data/settings.json';
 ---
 
-<BaseLayout title="Página no encontrada · Verso Diario">
+<BaseLayout title={`Página no encontrada · ${settings.site_name}`}>
   <section class="section container center">
     <h1 class="page-title gradient-text">404</h1>
     <p class="lead-muted">Esta página se perdió como un verso sin cuaderno.</p>

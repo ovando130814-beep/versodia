@@ -4,20 +4,32 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import settings from '../data/settings.json';
 
 interface Props {
   title: string;
   description?: string;
 }
 
-const {
-  title,
-  description = 'Un poema nuevo cada día: poesía breve, fresca y en español.',
-} = Astro.props;
+const { title, description = settings.description } = Astro.props;
+
+const colors = settings.colors;
+const reading = settings.reading;
+
+const themeVars = [
+  `--accent: ${colors.accent || '#7c5cff'}`,
+  `--coral: ${colors.coral || '#ff6b6b'}`,
+  `--amber: ${colors.amber || '#ffb84d'}`,
+  `--teal: ${colors.teal || '#2ec4b6'}`,
+  `--gradient: linear-gradient(120deg, ${colors.coral || '#ff6b6b'}, ${colors.accent || '#7c5cff'} 52%, ${colors.amber || '#ffb84d'})`,
+  `--poem-size: ${reading.poem_size || 1.3}rem`,
+  `--poem-line-height: ${reading.line_height || 2.05}`,
+  `--poem-font: ${reading.poem_font === 'sans' ? 'var(--font-sans)' : 'var(--font-serif)'}`,
+].join('; ');
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" style={themeVars}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,7 +37,7 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title="Verso Diario · RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${settings.site_name} · RSS`} href="/rss.xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

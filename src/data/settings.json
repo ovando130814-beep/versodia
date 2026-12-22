@@ -1,0 +1,21 @@
+{
+  "site_name": "Verso Diario",
+  "author": "Edwin Villatoro",
+  "tagline": "Un poema al día,",
+  "tagline_accent": "hecho para ti.",
+  "intro": "Verso Diario es un pequeño refugio de poesía en español: un poema nuevo cada mañana, sin ruido y sin prisa.",
+  "description": "Un poema nuevo cada día: poesía breve, fresca y en español.",
+  "email": "hola@verso-diario.example",
+  "colors": {
+    "accent": "#7c5cff",
+    "coral": "#ff6b6b",
+    "amber": "#ffb84d",
+    "teal": "#2ec4b6"
+  },
+  "reading": {
+    "poem_font": "serif",
+    "poem_size": 1.3,
+    "line_height": 2.05
+  },
+  "archive_view": "grid"
+}
