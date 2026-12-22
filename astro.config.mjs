@@ -4,6 +4,6 @@ import sitemap from '@astrojs/sitemap';
 
 // Cambia `site` por tu dominio real antes de publicar.
 export default defineConfig({
-  site: 'https://verso-diario.netlify.app',
+  site: 'https://versodia.netlify.app',
   integrations: [sitemap()],
 });

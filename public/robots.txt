@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://verso-diario.netlify.app/sitemap-index.xml
+Sitemap: https://versodia.netlify.app/sitemap-index.xml
