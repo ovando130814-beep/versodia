@@ -84,20 +84,16 @@ collections:
             fields:
               - label: Acento principal
                 name: accent
-                widget: string
-                hint: 'Código hex, por ejemplo #7c5cff'
+                widget: color
               - label: Coral
                 name: coral
-                widget: string
-                hint: 'Código hex, por ejemplo #ff6b6b'
+                widget: color
               - label: Ámbar
                 name: amber
-                widget: string
-                hint: 'Código hex, por ejemplo #ffb84d'
+                widget: color
               - label: Verde azulado
                 name: teal
-                widget: string
-                hint: 'Código hex, por ejemplo #2ec4b6'
+                widget: color
           - label: Lectura
             name: reading
             widget: object
