@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getPublishedPoems } from '../../lib/poems';
+
+const poems = await getPublishedPoems();
+const byYear = new Map<number, typeof poems>();
+
+for (const poem of poems) {
+  const year = poem.data.date.getFullYear();
+  if (!byYear.has(year)) byYear.set(year, []);
+  byYear.get(year)!.push(poem);
+}
+
+const years = [...byYear.entries()];
+---
+
+<BaseLayout
+  title="Archivo · Verso Diario"
+  description="Todos los poemas publicados en Verso Diario, ordenados por año."
+>
+  <section class="section container">
+    <p class="kicker">Archivo</p>
+    <h1 class="page-title">Todos los poemas</h1>
+    <p class="lead-muted">
+      {poems.length} poema{poems.length === 1 ? '' : 's'} publicado{poems.length === 1 ? '' : 's'}, uno por día.
+    </p>
+
+    {
+      years.length === 0 && (
+        <p class="empty">Todavía no hay poemas publicados. ¡El primero está por llegar!</p>
+      )
+    }
+
+    {
+      years.map(([year, items]) => (
+        <section class="archive-year">
+          <h2>{year}</h2>
+          <ul class="archive-list">
+            {items.map((poem) => (
+              <li class="archive-item">
+                <a href={`/poemas/${poem.id}/`}>
+                  <span class="title">{poem.data.title}</span>
+                  <time datetime={poem.data.date.toISOString()}>{formatDate(poem.data.date)}</time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </section>
+</BaseLayout>

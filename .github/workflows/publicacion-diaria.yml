@@ -1,0 +1,15 @@
+name: Publicación diaria
+
+on:
+  schedule:
+    # Todos los días a las 06:00 UTC
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    name: Reconstruir el sitio
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar el despliegue
+        run: curl -fsS -X POST "${{ secrets.DEPLOY_HOOK }}"

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Acerca · Verso Diario" description="Qué es Verso Diario y cómo está hecho.">
+  <section class="section container">
+    <div class="prose">
+      <p class="kicker">Acerca</p>
+      <h1>Un poema cada día</h1>
+      <p class="lead">
+        Verso Diario es un refugio digital de poesía en español: un poema nuevo cada día,
+        sin ruido y sin prisa.
+      </p>
+      <p>
+        Cada mañana aparece aquí un poema breve. Puedes leerlo en la portada, navegar por el
+        archivo o suscribirte por <a href="/rss.xml">RSS</a> para recibirlo donde prefieras.
+      </p>
+      <p>
+        El sitio está construido con <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>
+        y un panel de administración que permite publicar poemas sin tocar código. El diseño
+        cuida la tipografía, el contraste y la lectura en cualquier pantalla.
+      </p>
+      <p>
+        Si quieres proponer un poema o saludar, escríbeme a
+        <a href="mailto:hola@verso-diario.example">hola@verso-diario.example</a>.
+      </p>
+      <p><a class="btn btn-gradient" href="/poemas/">Explorar el archivo</a></p>
+    </div>
+  </section>
+</BaseLayout>

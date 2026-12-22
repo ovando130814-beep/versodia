@@ -1,0 +1,29 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      Verso Diario
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <a href="/" aria-current={isActive('/') ? 'page' : undefined}>Inicio</a>
+      <a href="/poemas/" aria-current={isActive('/poemas') ? 'page' : undefined}>Poemas</a>
+      <a href="/acerca/" aria-current={isActive('/acerca') ? 'page' : undefined} data-hide-sm="true">Acerca</a>
+      <a class="nav-rss" href="/rss.xml" title="Suscripción RSS" aria-label="Suscripción RSS" data-hide-sm="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 11a9 9 0 0 1 9 9" />
+          <path d="M4 4a16 16 0 0 1 16 16" />
+          <circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

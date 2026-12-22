@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getPublishedPoems, slugifyTag } from '../../lib/poems';
+
+export async function getStaticPaths() {
+  const poems = await getPublishedPoems();
+  return poems.map((poem) => ({ params: { slug: poem.id }, props: { poem } }));
+}
+
+const { poem } = Astro.props;
+const { Content } = await render(poem);
+const { title, date, tags, cover, coverAlt } = poem.data;
+
+const poems = await getPublishedPoems();
+const chronological = [...poems].reverse();
+const index = chronological.findIndex((p) => p.id === poem.id);
+const previous = chronological[index - 1];
+const next = chronological[index + 1];
+---
+
+<BaseLayout title={`${title} · Verso Diario`} description={poem.data.excerpt}>
+  <div class="container poem-page">
+    <article class="poem">
+      <header class="poem-header">
+        <p class="kicker kicker-center">Poema</p>
+        <h1>{title}</h1>
+        <div class="poem-meta">
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          {
+            tags.map((tag) => (
+              <a class="tag" href={`/etiquetas/${slugifyTag(tag)}/`}>
+                {tag}
+              </a>
+            ))
+          }
+        </div>
+      </header>
+
+      {
+        cover && (
+          <figure class="poem-cover">
+            <img src={cover} alt={coverAlt ?? ''} loading="lazy" />
+          </figure>
+        )
+      }
+
+      <div class="poem-body">
+        <Content />
+      </div>
+    </article>
+
+    <nav class="poem-footer" aria-label="Navegación entre poemas">
+      {
+        previous ? (
+          <a class="poem-nav prev" href={`/poemas/${previous.id}/`}>
+            <span class="dir">← Anterior</span>
+            <span class="name">{previous.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a class="poem-nav next" href={`/poemas/${next.id}/`}>
+            <span class="dir">Siguiente →</span>
+            <span class="name">{next.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+    </nav>
+  </div>
+</BaseLayout>

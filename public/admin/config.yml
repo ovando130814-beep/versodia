@@ -1,0 +1,51 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Permite editar en local con `npm run cms` (decap-server) mientras usas `npm run dev`.
+local_backend: true
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: poemas
+    label: Poemas
+    label_singular: Poema
+    folder: src/content/poems
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    extension: md
+    format: frontmatter
+    fields:
+      - label: Título
+        name: title
+        widget: string
+      - label: Fecha de publicación
+        name: date
+        widget: datetime
+        date_format: 'YYYY-MM-DD'
+        time_format: false
+        hint: Si eliges una fecha futura, el poema se publicará automáticamente ese día.
+      - label: Extracto
+        name: excerpt
+        widget: text
+        required: false
+        hint: Una o dos frases que aparecerán en la portada y en las tarjetas.
+      - label: Etiquetas
+        name: tags
+        widget: list
+        required: false
+        default: []
+      - label: Imagen
+        name: cover
+        widget: image
+        required: false
+      - label: Texto alternativo de la imagen
+        name: coverAlt
+        widget: string
+        required: false
+      - label: Poema
+        name: body
+        widget: markdown
+        hint: Separa las estrofas con una línea en blanco.

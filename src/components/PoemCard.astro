@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, slugifyTag } from '../lib/poems';
+
+interface Props {
+  poem: CollectionEntry<'poems'>;
+}
+
+const { poem } = Astro.props;
+const { title, date, excerpt, tags } = poem.data;
+---
+
+<article class="poem-card">
+  <time class="card-date" datetime={date.toISOString()}>{formatDate(date)}</time>
+  <h3><a href={`/poemas/${poem.id}/`}>{title}</a></h3>
+  {excerpt && <p class="card-excerpt">{excerpt}</p>}
+  {
+    tags.length > 0 && (
+      <div class="tags">
+        {tags.map((tag) => (
+          <a class="tag" href={`/etiquetas/${slugifyTag(tag)}/`}>
+            {tag}
+          </a>
+        ))}
+      </div>
+    )
+  }
+</article>

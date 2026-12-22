@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PoemCard from '../components/PoemCard.astro';
+import { formatDate, getPublishedPoems } from '../lib/poems';
+
+const poems = await getPublishedPoems();
+const [today, ...rest] = poems;
+const latest = rest.slice(0, 6);
+---
+
+<BaseLayout title="Verso Diario · Un poema cada día">
+  <section class="hero container">
+    <span class="blob blob-1" aria-hidden="true"></span>
+    <span class="blob blob-2" aria-hidden="true"></span>
+    <span class="blob blob-3" aria-hidden="true"></span>
+
+    <p class="kicker kicker-center">Poesía fresca, todos los días</p>
+    <h1>Un poema al día,<br /><span class="gradient-text">hecho para ti.</span></h1>
+    <p class="lead">
+      Verso Diario es un pequeño refugio de poesía en español: un poema nuevo cada mañana,
+      sin ruido y sin prisa.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-gradient" href="#poema-del-dia">Leer el poema de hoy</a>
+      <a class="btn btn-ghost" href="/poemas/">Explorar el archivo</a>
+    </div>
+  </section>
+
+  {
+    today && (
+      <section class="container" id="poema-del-dia">
+        <article class="featured">
+          <span class="quote-mark" aria-hidden="true">
+            “
+          </span>
+          <p class="kicker">Poema del día · {formatDate(today.data.date)}</p>
+          <h2>
+            <a href={`/poemas/${today.id}/`}>{today.data.title}</a>
+          </h2>
+          {today.data.excerpt && <p class="featured-excerpt">{today.data.excerpt}</p>}
+          <a class="btn" href={`/poemas/${today.id}/`}>
+            Leer el poema →
+          </a>
+        </article>
+      </section>
+    )
+  }
+
+  {
+    latest.length > 0 && (
+      <section class="section container">
+        <div class="section-head">
+          <h2>Últimos poemas</h2>
+          <a href="/poemas/">Ver el archivo completo →</a>
+        </div>
+        <div class="grid">
+          {latest.map((poem) => (
+            <PoemCard poem={poem} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
