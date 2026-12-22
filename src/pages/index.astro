@@ -19,7 +19,7 @@ const latest = rest.slice(0, 6);
     <h1>{settings.tagline}<br /><span class="gradient-text">{settings.tagline_accent}</span></h1>
     <p class="lead">{settings.intro}</p>
     <div class="hero-actions">
-      <a class="btn btn-gradient" href="#poema-del-dia">Leer el poema de hoy</a>
+      {today && <a class="btn btn-gradient" href="#poema-del-dia">Leer el poema de hoy</a>}
       <a class="btn btn-ghost" href="/poemas/">Explorar el archivo</a>
     </div>
   </section>
@@ -55,6 +55,19 @@ const latest = rest.slice(0, 6);
           {latest.map((poem) => (
             <PoemCard poem={poem} />
           ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    poems.length === 0 && (
+      <section class="section container">
+        <div class="empty-state">
+          <p class="kicker kicker-center">Muy pronto</p>
+          <h2>Aquí aparecerán tus poemas</h2>
+          <p class="lead-muted">Cuando publiques el primero desde el panel, se mostrará en esta portada.</p>
+          <a class="btn btn-gradient" href="/admin/">Escribir el primer poema</a>
         </div>
       </section>
     )
