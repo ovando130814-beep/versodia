@@ -8,7 +8,6 @@ tags:
 ---
 
 Freddy Kalvo
-Miércoles 23 de diciembre de 2026
 (Romance acompañado de versos consonantes y agudos)
 
 —¡El ojo del amor,
