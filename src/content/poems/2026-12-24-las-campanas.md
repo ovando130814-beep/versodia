@@ -4,7 +4,6 @@ date: 2026-12-24
 tags:
   - Navidad
 ---
-Las campanas
 Freddy Kalvo
 Jueves 24 de diciembre de 2026
 (Décima Espinela)
