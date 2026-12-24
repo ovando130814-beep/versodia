@@ -6,7 +6,6 @@ tags:
   - Diálogo
   - amor.
 ---
-
 Freddy Kalvo
 (Romance acompañado de versos consonantes y agudos)
 
